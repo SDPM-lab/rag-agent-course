@@ -15,7 +15,7 @@ Agent 以 LangGraph 建立（`modules/graph.py`），節點依序為：
 
 1. **retrieve_documents**：由 LLM 擬定查詢語句，從使用者上傳的知識文件（FAISS 向量資料庫）檢索參考資料
 2. **related_guard**：由 LLM 逐一判斷檢索結果是否與問題相關，只保留相關文件
-3. **web_search**：相關文件不足 5 份時，由 LLM 擬定搜尋語句，透過 SearXNG（Google、Wikipedia）上網搜尋補足
+3. **web_search**：相關文件不足 5 份時，由 LLM 擬定搜尋語句，透過 SearXNG（engines：`google`、`wiki`）上網搜尋補足
 4. **answer_generation**：根據參考資料產生回答
 5. **answer_guard**：由 LLM 檢查回答是否符合問題與參考資料；不合格時附上修改建議重新產生，最多 5 次
 
